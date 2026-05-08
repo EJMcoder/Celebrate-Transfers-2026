@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Celebrate — Transfer Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E45;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --text-muted: rgba(255,255,255,0.55);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 33% 45%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 78% 70%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    padding: 28px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Header */
+  .hdr {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .hdr-eyebrow {
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .hdr-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .hdr-title span {
+    color: var(--gold);
+  }
+  .hdr-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    font-weight: 300;
+  }
+
+  /* Progress */
+  .prog-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .prog-track {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0%;
+  }
+  .prog-num {
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 40px;
+    text-align: right;
+    font-weight: 300;
+  }
+
+  /* Card */
+  .card-stage {
+    position: relative;
+    min-height: 210px;
+  }
+  .s-card {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity .5s ease, transform .5s ease;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .s-card.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    position: relative;
+  }
+  .s-card.out {
+    opacity: 0;
+    transform: translateX(-30px);
+    position: absolute;
+  }
+
+  /* Avatar */
+  .av {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* Card body */
+  .cbody { flex: 1; min-width: 0; }
+  .s-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+  .s-dest {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .s-dest::before {
+    content: '→';
+    font-size: 14px;
+  }
+  .s-rows { display: flex; flex-direction: column; gap: 7px; }
+  .s-row { display: flex; align-items: flex-start; gap: 10px; }
+  .s-row-lbl {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    min-width: 60px;
+    padding-top: 3px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .s-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .s-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+  .s-major {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  /* Dots */
+  .dot-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: none;
+    cursor: pointer;
+    transition: background .25s, transform .25s;
+    padding: 0;
+  }
+  .dot.a {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .nav-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-btn:hover { background: rgba(201,168,76,0.15); color: var(--gold-light); border-color: rgba(201,168,76,0.3); }
+  .pause-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+    padding: 6px 10px;
+  }
+  .pause-btn:hover { color: var(--gold); }
+
+  /* Confetti animation */
+  @keyframes float-up {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-80px) rotate(360deg); opacity: 0; }
+  }
+  .confetti-piece {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    pointer-events: none;
+    animation: float-up 1.6s ease-out forwards;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-eyebrow">Honors Scholars Program</div>
+    <div class="hdr-title">Let's <span>Celebrate!</span> 🎉</div>
+    <div class="hdr-sub">Congratulations to our transfer students — Class of 2026</div>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+    <div class="prog-num" id="pnum">1 / 31</div>
+  </div>
+
+  <div class="card-stage" id="stage"></div>
+
+  <div class="dot-nav" id="dots"></div>
+
+  <div class="controls">
+    <button class="nav-btn" id="prev">← Prev</button>
+    <button class="pause-btn" id="pause">⏸ Pause</button>
+    <button class="nav-btn" id="next">Next →</button>
+  </div>
+</div>
+
+<script>
+var STUDENTS = [
+  {name:"Bernardo de Matos Peixoto Viegas", dest:"UCLA", major:"Economics", accepts:["UCLA","UC Santa Barbara","UCSD"]},
+  {name:"Yasmin Martinez", dest:"UC Davis", major:"Political Science", accepts:["UC Riverside"]},
+  {name:"Aidan Isaac Lalehzari", dest:"UCLA", major:"Psychology", accepts:["UCLA","UC Irvine","UC Santa Barbara","UC Riverside","UCSD","UCSC"]},
+  {name:"Tina Chanturiya", dest:"UCLA", major:"Philosophy", accepts:["UCLA","UC Berkeley","UC Irvine","UC Santa Barbara","UC Riverside","CSU Long Beach"]},
+  {name:"Estephanie Paz", dest:"UC Riverside", major:"Neuroscience", accepts:["UCR","UCSC","Cal Poly Pomona","CSUN","UC Davis","UC Merced"]},
+  {name:"Khanh (Liam) Doan", dest:"UC Berkeley", major:"Applied Mathematics", accepts:["UCLA","UC Berkeley","UC Irvine","UC Santa Barbara","UC San Diego","San Jose State","CSUN"]},
+  {name:"Matthew Stewart", dest:"UCLA", major:"Political Science", accepts:["UCLA","UC Berkeley","UC Irvine","UC Riverside","UC San Diego","CSUN"]},
+  {name:"Mateo Alcocer", dest:"UCLA", major:"Economics", accepts:["UCLA","UC Irvine","UC Santa Barbara","UC Riverside","UC San Diego","UC Santa Cruz","CSUN"]},
+  {name:"Kristy Laurent Zuniga Rivas", dest:"UCLA", major:"Communication Studies", accepts:["UCLA","CSUN"]},
+  {name:"Simon Astorga", dest:"Pomona College", major:"Political Science & History", accepts:["UCLA","UC Berkeley","UC Irvine"]},
+  {name:"Victor Navidad Andrade", dest:"UCLA", major:"Economics", accepts:["UCLA","UC Santa Barbara"]},
+  {name:"Dylan Goldstein", dest:"UC Irvine", major:"History", accepts:["UC Irvine","UC Riverside","CSU Long Beach","CSUN","CSULA","Cal Poly Pomona"]},
+  {name:"Sylvie Zakian", dest:"UCLA", major:"Psychology", accepts:["UCLA","UC Irvine","UC Santa Barbara","UC Riverside","UC San Diego","UC Santa Cruz","Cal Poly SLO","SDSU"]},
+  {name:"Daniella Eden Rief", dest:"UCLA", major:"Sociology", accepts:["UCLA","UC Santa Barbara","UCSD"]},
+  {name:"Yanitzy Alatorre", dest:"UCLA", major:"Anthropology", accepts:["UCLA","UC Berkeley","UC Santa Barbara","UC San Diego","CSU Long Beach","SDSU","CSULA"]},
+  {name:"Serineh Ter-Petrossyan", dest:"UCLA", major:"Biochemistry", accepts:["UCLA","UC Irvine","UC Santa Barbara","UCSD","Cal Poly Pomona","CSUN","UC Davis"]},
+  {name:"Hamlet Terarutyunyan", dest:"UCLA", major:"Political Science", accepts:["UCLA","UC Irvine","UC Santa Barbara","UCSD","UC Davis","LMU"]},
+  {name:"Arya Malek Zadeh Arasteh", dest:"UCLA", major:"Business Economics", accepts:["UCLA","UC Irvine","UC Santa Barbara","UC San Diego"]},
+  {name:"Arienne Antonio-Khabbaz", dest:"UCLA / UC Berkeley", major:"Anthropology", accepts:["UCLA","UC Berkeley","UC Irvine","UC Santa Barbara","CSU Long Beach","SDSU","UMiami","NYU","UCSD"]},
+  {name:"Claudia Balsells", dest:"UCLA", major:"Political Science", accepts:["UCLA","UC Irvine","UC Santa Barbara"]},
+  {name:"Sahar Kavehparsa", dest:"CSU Northridge", major:"Business Information Systems", accepts:[]},
+  {name:"Narek Papoyan", dest:"UCLA", major:"Political Science", accepts:["UCLA","UC Irvine","UC Santa Barbara","NYU","UCSD","UMiami"]},
+  {name:"Faisal Benna", dest:"UCLA", major:"Computer Science", accepts:["UCLA","UC Riverside","CSUN","CSULA","UCSD","UC Merced","UCSC"]},
+  {name:"Ethan Petersen", dest:"UC San Diego", major:"Business Economics", accepts:["UCLA","UC Santa Barbara","UC San Diego","UC Davis"]},
+  {name:"Paola Araujo", dest:"UC Berkeley", major:"Chicanx & Latinx Studies", accepts:["UC Berkeley","UCLA","UC Santa Barbara","CSU Long Beach","SDSU","UC Davis","NYU"]}
+];
+
+var cur = 0, paused = false, timer = null, INTERVAL = 6000;
+
+function initials(n) {
+  return n.split(' ').map(function(w){ return w[0]||''; }).join('').toUpperCase().slice(0,2);
+}
+
+function buildAll() {
+  var stage = document.getElementById('stage');
+  var dots = document.getElementById('dots');
+  stage.innerHTML = ''; dots.innerHTML = '';
+  STUDENTS.forEach(function(s, i) {
+    var card = document.createElement('div');
+    card.className = 's-card' + (i===0 ? ' active' : '');
+    card.dataset.i = i;
+    var accs = s.accepts.length
+      ? '<div class="s-tags">' + s.accepts.map(function(a){ return '<span class="s-tag">'+a+'</span>'; }).join('') + '</div>'
+      : '<span style="font-size:12px;color:rgba(255,255,255,0.3);">—</span>';
+    card.innerHTML =
+      '<div class="av">' + initials(s.name) + '</div>' +
+      '<div class="cbody">' +
+        '<div class="s-name">' + s.name + '</div>' +
+        '<div class="s-dest">' + s.dest + '</div>' +
+        '<div class="s-rows">' +
+          (s.major ? '<div class="s-row"><span class="s-row-lbl">Major</span><span class="s-major">' + s.major + '</span></div>' : '') +
+          '<div class="s-row"><span class="s-row-lbl">Got into</span>' + accs + '</div>' +
+        '</div>' +
+      '</div>';
+    stage.appendChild(card);
+
+    var dot = document.createElement('button');
+    dot.className = 'dot' + (i===0 ? ' a' : '');
+    dot.dataset.i = i;
+    dot.setAttribute('aria-label', 'Student ' + (i+1));
+    dot.addEventListener('click', function(){ goTo(parseInt(this.dataset.i)); });
+    dots.appendChild(dot);
+  });
+  updateUI();
+}
+
+function goTo(n) {
+  var cards = document.querySelectorAll('.s-card');
+  var dots = document.querySelectorAll('.dot');
+  var prev = cur;
+  cur = (n + STUDENTS.length) % STUDENTS.length;
+  if (prev !== cur) {
+    cards[prev].className = 's-card out';
+    setTimeout(function(){ cards[prev].className = 's-card'; }, 550);
+  }
+  cards[cur].className = 's-card';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ cards[cur].className = 's-card active'; });
+  });
+  dots.forEach(function(d, i){ d.classList.toggle('a', i===cur); });
+  updateUI();
+  confettiBurst();
+}
+
+function updateUI() {
+  document.getElementById('pnum').textContent = (cur+1) + ' / ' + STUDENTS.length;
+  resetProg();
+}
+
+function resetProg() {
+  var fill = document.getElementById('prog');
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  setTimeout(function(){
+    if (!paused) {
+      fill.style.transition = 'width ' + INTERVAL + 'ms linear';
+      fill.style.width = '100%';
+    }
+  }, 60);
+}
+
+function startTimer() {
+  clearInterval(timer);
+  resetProg();
+  timer = setInterval(function(){ if (!paused) goTo(cur+1); }, INTERVAL);
+}
+
+document.getElementById('prev').addEventListener('click', function(){ goTo(cur-1); if(!paused) startTimer(); });
+document.getElementById('next').addEventListener('click', function(){ goTo(cur+1); if(!paused) startTimer(); });
+document.getElementById('pause').addEventListener('click', function(){
+  paused = !paused;
+  var btn = document.getElementById('pause');
+  if (paused) {
+    clearInterval(timer);
+    btn.textContent = '▶ Resume';
+    document.getElementById('prog').style.transition = 'none';
+  } else {
+    btn.textContent = '⏸ Pause';
+    startTimer();
+  }
+});
+
+var CONFETTI_COLORS = ['#C9A84C','#F0D080','#FFFFFF','#A78BFA','#6EE7B7'];
+function confettiBurst() {
+  for (var k=0; k<8; k++) {
+    (function(){
+      var el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = (20 + Math.random()*60) + 'vw';
+      el.style.bottom = '20px';
+      el.style.background = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
+      el.style.animationDelay = (Math.random()*0.3) + 's';
+      el.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+      document.body.appendChild(el);
+      setTimeout(function(){ el.remove(); }, 2000);
+    })();
+  }
+}
+
+buildAll();
+startTimer();
+</script>
+</body>
+</html>
